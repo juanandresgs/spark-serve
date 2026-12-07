@@ -1,0 +1,14 @@
+{
+  "exported_at_utc": "2026-12-07T18:59:04Z",
+  "files": {
+    "README.md": "e3f04eb8c97c7438a731abed4e4f7401c5ae95aea0c93ab55578f29f6547de98",
+    "benchmark-receipt.json": "9c65690e96eb777fff1b6f49898aadf3365a30c5976c508159e38b3c37904d59",
+    "example-site.json": "886eda3c1d3ddf40cde5de27537edefdd9ad61de7d8d38445d792f8af2931536",
+    "recipe.v2.json": "76e3f63a128b1d439766a120ef9390edfda78b5a750828a0c562887400dc404a"
+  },
+  "recipe_id": "inkling-2-small-2spark",
+  "recipe_version": "1.0.0",
+  "sanitized": true,
+  "schema_version": 2,
+  "target_repo": "juanandresgs/spark-serve"
+}

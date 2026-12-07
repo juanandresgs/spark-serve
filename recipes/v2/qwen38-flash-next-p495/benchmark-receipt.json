@@ -1,0 +1,14 @@
+{
+  "gates": {
+    "health_and_models_check": "pass (2026-12-07)",
+    "memory_watchdog": "pass (43 MiB swap vs 256 MiB ceiling; Restart=on-failure active)"
+  },
+  "hardware_class": "amd-strix-halo-192g",
+  "measured_at_utc": "2026-10-29T05:00:00Z",
+  "measurements": {
+    "relative_decode_vs_spark_qwen38": "Spark 5.22x faster (prior 32K baseline)",
+    "relative_long_prefill_vs_spark_qwen38": "Spark 3.60x faster (prior 32K baseline)"
+  },
+  "recipe_id": "qwen38-flash-next-p495",
+  "schema_version": 2
+}

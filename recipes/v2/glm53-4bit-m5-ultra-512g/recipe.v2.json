@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/recipe-v2.schema.json",
+  "description": "Apple Silicon M5 Ultra 512 GB unified-memory experimental MLX recipe using oMLX 0.8.5, M5 NAX sparse-MLA kernels, and GLM-5.3-MTP-MLX draft speculation.",
+  "engine": {
+    "args": [
+      "--headless"
+    ],
+    "driver": "macos-launchd",
+    "family": "omlx",
+    "image_or_package": "omlx==0.8.5",
+    "kv_cache": {
+      "paged_ssd_cache": true
+    },
+    "persistent_cache_keys": [
+      "paged-ssd-cache",
+      "mlx-metal-pipelines"
+    ],
+    "speculative": {
+      "draft_repository": "inferencerlabs/GLM-5.3-MTP-MLX",
+      "method": "mtp"
+    }
+  },
+  "evidence": {
+    "benchmark_receipt": "benchmark-receipt.json",
+    "c1_decode_tok_s": null,
+    "c4_decode_tok_s": null,
+    "caveats": [
+      "Experimental: hardware bandwidth (940.9 GB/s) and wired cap (480 GiB) verified; A/B hill-climb (vllm-mlx 0.6.0 vs oMLX 0.8.5) and 4-arm guardrail-tax bake-off pending download completion."
+    ],
+    "measured_at_utc": "2026-12-06T22:51:00Z",
+    "prefill_tok_s": null,
+    "startup_seconds": null,
+    "ttft_ms": null
+  },
+  "hardware_class": "apple-m5-ultra-512g",
+  "id": "glm53-4bit-m5-ultra-512g",
+  "model": {
+    "context_tokens": 1048576,
+    "modalities": [
+      "text"
+    ],
+    "quantization": "MLX affine 4-bit group_size=64 (389.61 GiB, 91 shards)",
+    "repository": "mlx-community/GLM-5.3-4bit",
+    "revision": "main-pending-pin",
+    "served_name": "glm-5.3-4bit",
+    "shard_manifest": {
+      "shard_count": 91
+    }
+  },
+  "name": "GLM-5.3 4-bit MLX + MTP (M5 Ultra 512G)",
+  "optimization_policy": {
+    "auto_rollback_on_canary_fail": true,
+    "ceiling_metrics": {
+      "measured_bw_gb_s": 940.9,
+      "target_mtp_c1_tok_s_range": "42-60+",
+      "theoretical_unspeculated_c1_tok_s": 44.3
+    },
+    "mandatory_gates": [
+      "needle_retrieval",
+      "canary_323",
+      "tool_roundtrip",
+      "memory_watchdog"
+    ],
+    "mode": "autonomous"
+  },
+  "safety_envelope": {
+    "canary": {
+      "expected_substring": "323",
+      "max_tokens": 128,
+      "prompt": "What is 17 * 19? Reply with only the number."
+    },
+    "concurrency_limit": 2,
+    "graceful_drain_seconds": 30,
+    "max_swap_mib": 512,
+    "min_memory_available_gib": 32,
+    "wired_gpu_limit_mib": 491520
+  },
+  "schema_version": 2,
+  "status": "experimental",
+  "version": "0.1.0-exp"
+}

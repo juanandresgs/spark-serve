@@ -1,0 +1,14 @@
+{
+  "exported_at_utc": "2026-12-07T18:59:04Z",
+  "files": {
+    "README.md": "a38c8f0d42d9e3a539af9f61897923052746b33e65bfff41011192b39c4a2a5d",
+    "benchmark-receipt.json": "fb768ceec93e353e0c28a5f8f4df8bf01859b294b6b9b9e27b99480fcae07b44",
+    "example-site.json": "6b1f95440db025a464e0848d9561e8101dca4a79357272a116653291e0b31547",
+    "recipe.v2.json": "dc3332bfe35a34ef3ce4546fe1f74115c7ed44dda0344148b3f73ec55f046b74"
+  },
+  "recipe_id": "qwen38-flash-next-p495",
+  "recipe_version": "1.0.0",
+  "sanitized": true,
+  "schema_version": 2,
+  "target_repo": "juanandresgs/spark-serve"
+}

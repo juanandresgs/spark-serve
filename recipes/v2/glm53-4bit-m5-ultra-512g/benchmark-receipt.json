@@ -1,0 +1,16 @@
+{
+  "gates": {
+    "bakeoff_suite_status": "staged_pending_weights_download",
+    "hardware_bandwidth_baseline": "pass (2026-12-06)"
+  },
+  "hardware_class": "apple-m5-ultra-512g",
+  "measured_at_utc": "2026-12-06T22:51:00Z",
+  "measurements": {
+    "mlx_add_3gb_bandwidth_gb_s": 940.9,
+    "mlx_mul_2gb_bandwidth_gb_s": 931.5,
+    "theoretical_unspeculated_c1_tok_s": 44.3,
+    "wired_gpu_cap_mib": 491520
+  },
+  "recipe_id": "glm53-4bit-m5-ultra-512g",
+  "schema_version": 2
+}

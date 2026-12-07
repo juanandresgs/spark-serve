@@ -1,0 +1,20 @@
+{
+  "gates": {
+    "canary_323": "pass (post-hardening verified 2026-12-07)",
+    "concurrent_soak": "pass (four 131104-token concurrent requests)",
+    "memory_watchdog": "pass (>= 6.782 GiB observed floor vs 6 GiB limit)",
+    "needle_retrieval": "pass (479998 and 845854 tokens)",
+    "tool_roundtrip": "pass (Pi TUI named/default high reasoning)"
+  },
+  "hardware_class": "dgx-spark-gb10-tp2",
+  "measured_at_utc": "2026-11-28T11:26:00Z",
+  "measurements": {
+    "c1_code_tok_s": 41.4,
+    "c1_prose_tok_s": 27.459,
+    "c4_code_aggregate_tok_s": 76.291,
+    "c4_prose_aggregate_tok_s": 62.603,
+    "canary_17x19_tok_s": 11.94
+  },
+  "recipe_id": "inkling-2-small-2spark",
+  "schema_version": 2
+}

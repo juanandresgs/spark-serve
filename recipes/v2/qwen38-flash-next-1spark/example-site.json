@@ -1,0 +1,25 @@
+{
+  "control_plane": {
+    "host": "control-plane.example.internal",
+    "tailscale_fqdn": "control-plane.example.ts.net"
+  },
+  "nodes": {
+    "node-0": {
+      "driver": "spark-docker",
+      "hardware_class": "dgx-spark-gb10-1x",
+      "min_free_gib": 200,
+      "store_root": "/srv/spark-store",
+      "tailscale_fqdn": "node-0.example.ts.net"
+    }
+  },
+  "routes": {
+    "qwen38-flash-next-1spark": {
+      "node_slots": [
+        "node-0"
+      ],
+      "primary_recipe": "qwen38-flash-next-1spark"
+    }
+  },
+  "schema_version": 2,
+  "site_id": "example-site"
+}
