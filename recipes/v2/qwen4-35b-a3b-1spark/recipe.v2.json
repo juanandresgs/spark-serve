@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/recipe-v2.schema.json",
+  "description": "Single-Spark llama.cpp Qwen4-35B-A3B UD-Q4_K_M two-shard GGUF with full native 1,048,576-token single-slot context.",
+  "engine": {
+    "args": [
+      "--ctx-size",
+      "1048576",
+      "--n-gpu-layers",
+      "99",
+      "--parallel",
+      "1",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "off",
+      "--jinja"
+    ],
+    "driver": "spark-docker",
+    "family": "llama.cpp",
+    "image_or_package": "ghcr.io/ggml-org/llama.cpp@sha256:02422a688ed94a23387a45b4f9942b5b07c0c4f2ec7ef7e186cd29f5e1474d96",
+    "kv_cache": {
+      "context_tokens": 1048576,
+      "flash_attn": true,
+      "parallel_slots": 1
+    },
+    "persistent_cache_keys": [
+      "cuda-jit"
+    ]
+  },
+  "evidence": {
+    "benchmark_receipt": "benchmark-receipt.json",
+    "c1_decode_tok_s": 53.05,
+    "c4_decode_tok_s": 128.58,
+    "caveats": [
+      "Matched coding baseline c1=50.42 / c4=128.58; 692-tok no-thinking sequence measured 53.05 tok/s warm and 10.08 tok/s cold.",
+      "Admission at 40,046 prompt tokens achieved 1942.62 input tok/s end-to-end; quality near 1,048,576 tokens remains unmeasured."
+    ],
+    "measured_at_utc": "2026-12-05T00:13:00Z",
+    "prefill_tok_s": 1942.62,
+    "startup_seconds": 55.115,
+    "ttft_ms": null
+  },
+  "hardware_class": "dgx-spark-gb10-1x",
+  "id": "qwen4-35b-a3b-1spark",
+  "model": {
+    "context_tokens": 1048576,
+    "modalities": [
+      "text"
+    ],
+    "quantization": "UD-Q4_K_M two-shard GGUF",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "served_name": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "shard_manifest": {
+      "sha256_list": [
+        "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "shard_count": 2
+    },
+    "thinking_protocol": {
+      "default_thinking": false,
+      "format": "chat-template",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ]
+    }
+  },
+  "name": "Qwen4 35B A3B GGUF Q4_K_M",
+  "optimization_policy": {
+    "auto_rollback_on_canary_fail": true,
+    "ceiling_metrics": {
+      "container_memory_limit_gib": 96,
+      "stop_min_free_mem_gib": 25.0
+    },
+    "mandatory_gates": [
+      "canary_323",
+      "memory_watchdog"
+    ],
+    "mode": "autonomous"
+  },
+  "safety_envelope": {
+    "canary": {
+      "expected_substring": "323",
+      "max_tokens": 128,
+      "prompt": "What is 17 * 19? Reply with only the number."
+    },
+    "concurrency_limit": 1,
+    "graceful_drain_seconds": 30,
+    "max_swap_mib": 0,
+    "min_memory_available_gib": 75
+  },
+  "schema_version": 2,
+  "status": "qualified-with-caveats",
+  "version": "1.0.0"
+}

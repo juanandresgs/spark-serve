@@ -1,0 +1,14 @@
+{
+  "exported_at_utc": "2026-12-07T18:59:04Z",
+  "files": {
+    "README.md": "d33030bb18e4dc081ec00d6befbf603a8ab6c1bb3924d073eb3a08c1483b3a58",
+    "benchmark-receipt.json": "a9f7bbdece95ad12b4d09601e7485a881da41b6b9629bb8f94896cf26729c6e5",
+    "example-site.json": "d33bd17a0b70704dbd262c073f954064af7cb02a4da5c6d106ecc0d50408a1ee",
+    "recipe.v2.json": "057a7f795378f0540f0dfa937715eb399942ed95d475cdf9d1729c370f576bb6"
+  },
+  "recipe_id": "glm53-4bit-m5-ultra-512g",
+  "recipe_version": "0.1.0-exp",
+  "sanitized": true,
+  "schema_version": 2,
+  "target_repo": "juanandresgs/spark-serve"
+}

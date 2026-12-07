@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/recipe-v2.schema.json",
+  "description": "Pinned two-Spark EXL3 2.55bpw tensor-parallel serving configuration with FLASH vision, tool calling, and reasoning support.",
+  "engine": {
+    "args": [
+      "--tp",
+      "2",
+      "--native-context",
+      "850000",
+      "--public-context",
+      "849960",
+      "--shared-kv",
+      "850048",
+      "--slots",
+      "4"
+    ],
+    "driver": "spark-docker",
+    "env": {
+      "SPARK_TP_SIZE": "2"
+    },
+    "family": "exllamav3",
+    "image_or_package": "sha256:3b0a5c3aa754aff7c86bc0ced07cb064ebce1048f6c12d717e2fa55766276521",
+    "kv_cache": {
+      "shared_pool_tokens": 850048,
+      "slots": 4,
+      "vision_max_edge_px": 1024,
+      "vision_max_images": 2
+    },
+    "persistent_cache_keys": [
+      "torch-extensions",
+      "cuda-graphs"
+    ]
+  },
+  "evidence": {
+    "benchmark_receipt": "benchmark-receipt.json",
+    "c1_decode_tok_s": 41.4,
+    "c4_decode_tok_s": 76.291,
+    "caveats": [
+      "Measured c1 (41.400 code / 27.459 prose tok/s) and c4 (76.291 code / 62.603 prose tok/s) are capped generation rates including reasoning.",
+      "Configured slots share the 850,048-token physical KV pool; FLASH vision supports PNG/JPEG up to 1024px per edge."
+    ],
+    "measured_at_utc": "2026-11-28T11:26:00Z",
+    "prefill_tok_s": null,
+    "startup_seconds": null,
+    "ttft_ms": null
+  },
+  "hardware_class": "dgx-spark-gb10-tp2",
+  "id": "inkling-2-small-2spark",
+  "model": {
+    "context_tokens": 849960,
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "quantization": "EXL3 2.55bpw MIXK exact retained rank tensors",
+    "repository": "Evanguo12/Inkling-2-Small-EXL3-2.55bpw-2Spark",
+    "revision": "70442b516538ea1911cded1c796e876ff41334d5",
+    "served_name": "inkling-2-small-pair-a",
+    "thinking_protocol": {
+      "format": "openai",
+      "levels": [
+        "off",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    }
+  },
+  "name": "Inkling 2 Small TP2",
+  "optimization_policy": {
+    "auto_rollback_on_canary_fail": true,
+    "ceiling_metrics": {
+      "target_min_free_mem_gib": 6.0
+    },
+    "mandatory_gates": [
+      "needle_retrieval",
+      "canary_323",
+      "tool_roundtrip",
+      "memory_watchdog",
+      "concurrent_soak"
+    ],
+    "mode": "autonomous"
+  },
+  "safety_envelope": {
+    "canary": {
+      "expected_substring": "323",
+      "max_tokens": 128,
+      "prompt": "What is 17 * 19? Reply with only the number."
+    },
+    "concurrency_limit": 4,
+    "graceful_drain_seconds": 60,
+    "max_swap_mib": 0,
+    "min_memory_available_gib": 100
+  },
+  "schema_version": 2,
+  "status": "qualified-with-caveats",
+  "version": "1.0.0"
+}

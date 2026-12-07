@@ -1,0 +1,25 @@
+{
+  "control_plane": {
+    "host": "control-plane.example.internal",
+    "tailscale_fqdn": "control-plane.example.ts.net"
+  },
+  "nodes": {
+    "node-0": {
+      "driver": "macos-launchd",
+      "hardware_class": "apple-m5-ultra-512g",
+      "min_free_gib": 200,
+      "store_root": "~/spark-store",
+      "tailscale_fqdn": "node-0.example.ts.net"
+    }
+  },
+  "routes": {
+    "glm53-4bit-m5-ultra-512g": {
+      "node_slots": [
+        "node-0"
+      ],
+      "primary_recipe": "glm53-4bit-m5-ultra-512g"
+    }
+  },
+  "schema_version": 2,
+  "site_id": "example-site"
+}

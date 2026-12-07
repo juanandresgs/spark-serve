@@ -1,0 +1,16 @@
+{
+  "gates": {
+    "canary_323": "pass (post-hardening verified 2026-12-07)",
+    "memory_watchdog": "pass (0.00 GiB swap)"
+  },
+  "hardware_class": "dgx-spark-gb10-1x",
+  "measured_at_utc": "2026-12-05T00:13:00Z",
+  "measurements": {
+    "c1_coding_tok_s": 80.88,
+    "c4_coding_aggregate_tok_s": 177.77,
+    "canary_17x19_seconds": 0.3,
+    "matched_692tok_no_thinking_tok_s": 117.26
+  },
+  "recipe_id": "qwen38-flash-next-1spark",
+  "schema_version": 2
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/recipe-v2.schema.json",
+  "description": "Single-Spark TensorFold 0.6 native cooperative CUDA EXL3 3.05bpw configuration with 262K context and 4 parallel slots.",
+  "engine": {
+    "args": [
+      "serve",
+      "--backend",
+      "cuda",
+      "--context",
+      "262144",
+      "--parallel",
+      "4",
+      "--no-thinking",
+      "--no-update-check"
+    ],
+    "driver": "spark-docker",
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "OMP_NUM_THREADS": "4",
+      "TORCH_CUDA_ARCH_LIST": "12.1"
+    },
+    "family": "tensorfold",
+    "image_or_package": "sha256:94eb3d874f627a640c6ab841b76513b8890b9723d9a36b41a78eabb87ee33fd3",
+    "kv_cache": {
+      "context_tokens": 262144,
+      "gateway_admission": 8,
+      "parallel_slots": 4
+    },
+    "persistent_cache_keys": [
+      "triton",
+      "torch-extensions"
+    ],
+    "speculative": {
+      "method": "mtp",
+      "mtp6_enabled": true
+    }
+  },
+  "evidence": {
+    "benchmark_receipt": "benchmark-receipt.json",
+    "c1_decode_tok_s": 80.88,
+    "c4_decode_tok_s": 177.77,
+    "caveats": [
+      "Matched 692-token no-thinking HTTPS sequence measured 117.26 to 119.02 tok/s; C1=80.88 / C4=177.77 aggregate tok/s from matched coding baseline.",
+      "Gateway admission allows 8 requests over 4 backend parallel slots."
+    ],
+    "measured_at_utc": "2026-12-05T00:13:00Z",
+    "prefill_tok_s": null,
+    "startup_seconds": null,
+    "ttft_ms": null
+  },
+  "hardware_class": "dgx-spark-gb10-1x",
+  "id": "qwen38-flash-next-1spark",
+  "model": {
+    "context_tokens": 262144,
+    "modalities": [
+      "text"
+    ],
+    "quantization": "EXL3 3.05bpw h5 ng5 MTP6; native cooperative TensorFold 0.6",
+    "repository": "turboderp/Qwen3.8-Flash-Next-exl3",
+    "revision": "69e33439ae950f17bcbe95c98f117d80f759ab6d",
+    "served_name": "qwen3.8-flash-next",
+    "thinking_protocol": {
+      "default_thinking": false,
+      "format": "chat-template",
+      "levels": [
+        "off",
+        "low",
+        "medium",
+        "xhigh"
+      ]
+    }
+  },
+  "name": "Qwen3.8 Flash Next TensorFold 0.6",
+  "optimization_policy": {
+    "auto_rollback_on_canary_fail": true,
+    "ceiling_metrics": {
+      "target_min_free_mem_gib": 6.0
+    },
+    "mandatory_gates": [
+      "canary_323",
+      "memory_watchdog",
+      "concurrent_soak"
+    ],
+    "mode": "autonomous"
+  },
+  "safety_envelope": {
+    "canary": {
+      "expected_substring": "323",
+      "max_tokens": 128,
+      "prompt": "What is 17 * 19? Reply with only the number."
+    },
+    "concurrency_limit": 8,
+    "graceful_drain_seconds": 30,
+    "max_swap_mib": 0,
+    "min_memory_available_gib": 100
+  },
+  "schema_version": 2,
+  "status": "qualified-with-caveats",
+  "version": "1.0.0"
+}
